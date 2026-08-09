@@ -1,0 +1,17 @@
+package com.example.ss11_bai1.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.time.LocalDateTime;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class ApiResponseError {
+    private LocalDateTime timestamp;
+    private int status;
+    private String error;
+    private String message;
+}

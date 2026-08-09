@@ -38,4 +38,12 @@ public class PatientController {
 
         return ResponseEntity.ok(patients);
     }
+
+    // THÊM MỚI: API thử nghiệm gây lỗi hệ thống (chia cho 0) để kiểm tra GlobalExceptionHandler
+    @GetMapping("/test-error")
+    public ResponseEntity<String> testError() {
+        log.info("Thực hiện phép tính thử nghiệm gây ra lỗi hệ thống...");
+        int result = 10 / 0; // Cố tình tạo ngoại lệ ArithmeticException (/ by zero)
+        return ResponseEntity.ok("Kết quả: " + result);
+    }
 }
